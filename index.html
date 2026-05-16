@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>APEX FITNESS — Forge Your Limits</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --accent: #c8f53d;
+    --accent2: #a8e020;
+    --text: #f0f0e8;
+    --muted: #6b6b60;
+    --border: #252520;
+    --card: #141414;
+    --danger: #ff4d4d;
+    --ff-display: 'Barlow Condensed', sans-serif;
+    --ff-body: 'DM Sans', sans-serif;
+    --radius: 4px;
+    --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 68px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow var(--transition);
+  }
+  nav.scrolled { box-shadow: 0 4px 40px rgba(0,0,0,0.6); }
+
+  .logo {
+    font-family: var(--ff-display);
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #0a0a0a !important;
+    padding: 0.45rem 1.2rem;
+    border-radius: var(--radius);
+    font-weight: 600 !important;
+    transition: background var(--transition), transform var(--transition) !important;
+  }
+  .nav-cta:hover { background: var(--accent2) !important; transform: translateY(-1px); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--text);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 68px; left: 0; right: 0;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 5vw 2rem;
+    z-index: 99;
+    transform: translateY(-10px); opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .mobile-menu.open { display: block; transform: translateY(0); opacity: 1; }
+  .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .mobile-menu a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted); text-decoration: none;
+    transition: color var(--transition);
+  }
+  .mobile-menu a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 68px 5vw 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(200,245,61,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(200,245,61,0.03) 0%, transparent 60%);
+  }
+
+  .hero-grid-overlay {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 760px;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid rgba(200,245,61,0.3);
+    padding: 0.3rem 0.8rem; border-radius: 2px;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+  h1 em { color: var(--accent); font-style: normal; }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 480px;
+    margin-top: 1.5rem;
+    line-height: 1.75;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 1.2rem;
+    margin-top: 2.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent); color: #0a0a0a;
+    font-family: var(--ff-body); font-size: 0.82rem;
+    font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.85rem 2rem; border-radius: var(--radius);
+    border: none; cursor: pointer; text-decoration: none;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+  .btn-primary:hover {
+    background: var(--accent2);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(200,245,61,0.25);
+  }
+  .btn-primary .arrow { transition: transform var(--transition); }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent; color: var(--text);
+    font-family: var(--ff-body); font-size: 0.82rem;
+    font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.85rem 1.5rem; border-radius: var(--radius);
+    border: 1px solid var(--border); cursor: pointer; text-decoration: none;
+    transition: border-color var(--transition), color var(--transition);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .stat-num {
+    font-family: var(--ff-display);
+    font-size: 2.5rem; font-weight: 900;
+    color: var(--accent); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.25rem;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5vw; }
+
+  .section-label {
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--ff-display);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900; text-transform: uppercase;
+    line-height: 1; letter-spacing: 0.01em;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--muted); font-weight: 300;
+    font-size: 1rem; max-width: 500px;
+    margin-bottom: 3.5rem; line-height: 1.75;
+  }
+
+  /* ── WORKOUTS ── */
+  #workouts { background: var(--bg2); }
+
+  .workouts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+  }
+
+  .workout-card {
+    background: var(--card);
+    padding: 2.5rem;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+    transition: background var(--transition);
+    border: 1px solid var(--border);
+  }
+  .workout-card:hover { background: #1a1a1a; }
+
+  .workout-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .workout-card:hover::before { transform: scaleX(1); }
+
+  .card-level {
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.25rem 0.7rem; border-radius: 2px;
+    display: inline-block; margin-bottom: 1.5rem;
+  }
+  .level-beginner { background: rgba(200,245,61,0.12); color: var(--accent); }
+  .level-intermediate { background: rgba(255,165,0,0.12); color: #ffa500; }
+  .level-advanced { background: rgba(255,77,77,0.12); color: var(--danger); }
+
+  .card-name {
+    font-family: var(--ff-display);
+    font-size: 2rem; font-weight: 900; text-transform: uppercase;
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .card-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+
+  .card-meta {
+    display: flex; gap: 1.5rem;
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .card-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+  .card-exercises {
+    margin-top: 1.5rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    list-style: none;
+    display: none;
+  }
+  .workout-card.expanded .card-exercises { display: block; }
+  .card-exercises li {
+    font-size: 0.82rem; color: var(--muted);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .card-exercises li::before {
+    content: ''; width: 4px; height: 4px;
+    background: var(--accent); border-radius: 50%; flex-shrink: 0;
+  }
+
+  .expand-btn {
+    margin-top: 1.5rem;
+    background: transparent; border: 1px solid var(--border);
+    color: var(--text); font-family: var(--ff-body);
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.55rem 1.2rem;
+    border-radius: var(--radius); cursor: pointer;
+    transition: border-color var(--transition), color var(--transition);
+  }
+  .expand-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── DIET ── */
+  #diet { background: var(--bg); }
+
+  .diet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .diet-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: transform var(--transition), border-color var(--transition);
+  }
+  .diet-card:hover { transform: translateY(-4px); border-color: rgba(200,245,61,0.2); }
+
+  .diet-icon {
+    font-size: 2rem; margin-bottom: 1rem;
+    display: block;
+  }
+
+  .diet-card h3 {
+    font-family: var(--ff-display);
+    font-size: 1.3rem; font-weight: 700;
+    text-transform: uppercase; margin-bottom: 0.6rem;
+  }
+  .diet-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  .diet-card .tip-tag {
+    display: inline-block;
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); background: rgba(200,245,61,0.08);
+    padding: 0.2rem 0.6rem; border-radius: 2px; margin-top: 1rem;
+  }
+
+  /* ── BMI ── */
+  #bmi { background: var(--bg2); }
+
+  .bmi-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: start;
+  }
+
+  .bmi-form-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+
+  .input-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .input-group label {
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .input-group input, .input-group select {
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text); font-family: var(--ff-body); font-size: 0.95rem;
+    padding: 0.75rem 1rem; border-radius: var(--radius);
+    outline: none; transition: border-color var(--transition);
+    width: 100%;
+  }
+  .input-group input:focus, .input-group select:focus { border-color: var(--accent); }
+  .input-group input::placeholder { color: var(--muted); }
+  .input-group select option { background: var(--bg2); }
+
+  .bmi-calc-btn {
+    width: 100%; margin-top: 1.5rem;
+    background: var(--accent); color: #0a0a0a;
+    font-family: var(--ff-body); font-size: 0.82rem;
+    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 1rem; border: none; border-radius: var(--radius);
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+  }
+  .bmi-calc-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  .bmi-result-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 320px;
+  }
+
+  .bmi-placeholder {
+    color: var(--muted); font-size: 0.9rem; line-height: 1.8;
+  }
+  .bmi-placeholder .big-icon { font-size: 3rem; margin-bottom: 1rem; display: block; opacity: 0.4; }
+
+  .bmi-number {
+    font-family: var(--ff-display);
+    font-size: 6rem; font-weight: 900;
+    line-height: 1; margin-bottom: 0.25rem;
+    transition: color 0.4s;
+  }
+
+  .bmi-category {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.3rem 1rem; border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .bmi-bar-wrap {
+    width: 100%; height: 6px;
+    background: var(--border);
+    border-radius: 3px; overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .bmi-bar-fill {
+    height: 100%; border-radius: 3px;
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1), background 0.4s;
+  }
+
+  .bmi-info-text {
+    font-size: 0.82rem; color: var(--muted); line-height: 1.7;
+    max-width: 280px;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg); }
+
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem; align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: var(--ff-display);
+    font-size: 1.8rem; font-weight: 900; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .contact-info p { font-size: 0.9rem; color: var(--muted); line-height: 1.75; margin-bottom: 2rem; }
+
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .detail-icon {
+    width: 36px; height: 36px;
+    background: rgba(200,245,61,0.08);
+    border: 1px solid rgba(200,245,61,0.15);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .detail-text { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+  .detail-text strong { color: var(--text); font-size: 0.8rem; display: block; margin-bottom: 0.1rem; }
+
+  .contact-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+  }
+
+  .contact-form .input-group { margin-bottom: 1rem; }
+
+  .contact-form textarea {
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text); font-family: var(--ff-body); font-size: 0.95rem;
+    padding: 0.75rem 1rem; border-radius: var(--radius);
+    outline: none; resize: vertical; width: 100%; min-height: 120px;
+    transition: border-color var(--transition);
+  }
+  .contact-form textarea:focus { border-color: var(--accent); }
+  .contact-form textarea::placeholder { color: var(--muted); }
+
+  .contact-form input {
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text); font-family: var(--ff-body); font-size: 0.95rem;
+    padding: 0.75rem 1rem; border-radius: var(--radius);
+    outline: none; width: 100%;
+    transition: border-color var(--transition);
+  }
+  .contact-form input:focus { border-color: var(--accent); }
+  .contact-form input::placeholder { color: var(--muted); }
+
+  .form-name-email { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .submit-btn {
+    width: 100%; margin-top: 0.5rem;
+    background: var(--accent); color: #0a0a0a;
+    font-family: var(--ff-body); font-size: 0.82rem;
+    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 1rem; border: none; border-radius: var(--radius);
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+  }
+  .submit-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  .form-success {
+    display: none; text-align: center; padding: 2rem;
+    color: var(--accent);
+    font-family: var(--ff-display);
+    font-size: 1.5rem; font-weight: 900; text-transform: uppercase;
+  }
+  .form-success p { font-family: var(--ff-body); font-size: 0.85rem; color: var(--muted); font-weight: 300; margin-top: 0.5rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 3rem 5vw 2rem;
+  }
+
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+    flex-wrap: wrap; gap: 2rem;
+  }
+
+  .footer-brand .logo { display: block; margin-bottom: 0.75rem; }
+  .footer-brand p { font-size: 0.82rem; color: var(--muted); max-width: 280px; line-height: 1.7; }
+
+  .footer-links h4 {
+    font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 1rem;
+  }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color var(--transition); }
+  .footer-links a:hover { color: var(--accent); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy { font-size: 0.75rem; color: var(--muted); }
+  .footer-copy span { color: var(--accent); }
+
+  .social-links { display: flex; gap: 0.75rem; }
+  .social-link {
+    width: 34px; height: 34px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; text-decoration: none; color: var(--muted);
+    transition: border-color var(--transition), color var(--transition), background var(--transition);
+  }
+  .social-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(200,245,61,0.05); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.65s, transform 0.65s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .bmi-wrapper { grid-template-columns: 1fr; }
+    .contact-wrapper { grid-template-columns: 1fr; }
+    .form-name-email { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { flex-direction: column; }
+  }
+  @media (max-width: 480px) {
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .bmi-number { font-size: 4.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="logo">APE<span>X</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#workouts">Workouts</a></li>
+    <li><a href="#diet">Diet</a></li>
+    <li><a href="#bmi">BMI</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#home" class="mob-link">Home</a></li>
+    <li><a href="#workouts" class="mob-link">Workouts</a></li>
+    <li><a href="#diet" class="mob-link">Diet</a></li>
+    <li><a href="#bmi" class="mob-link">BMI Calculator</a></li>
+    <li><a href="#contact" class="mob-link">Contact</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Performance Training</div>
+    <h1>Forge<br>Your <em>Limits</em></h1>
+    <p class="hero-desc">Precision training programs, science-backed nutrition, and tools built for athletes who refuse to settle for average.</p>
+    <div class="hero-actions">
+      <a href="#workouts" class="btn-primary">
+        Start Training <span class="arrow">→</span>
+      </a>
+      <a href="#bmi" class="btn-ghost">Check Your BMI</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">Active Athletes</div>
+      </div>
+      <div>
+        <div class="stat-num">48</div>
+        <div class="stat-label">Expert Plans</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Success Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKOUTS -->
+<section id="workouts">
+  <div class="reveal"><div class="section-label">Training Programs</div></div>
+  <div class="reveal reveal-delay-1"><div class="section-title">Workout Plans</div></div>
+  <div class="reveal reveal-delay-2"><p class="section-sub">Three tiers engineered for measurable results — wherever you are in your fitness journey.</p></div>
+
+  <div class="workouts-grid">
+    <!-- Beginner -->
+    <div class="workout-card reveal reveal-delay-1">
+      <div class="card-level level-beginner">Beginner</div>
+      <div class="card-name">Foundation<br>Protocol</div>
+      <p class="card-desc">Build a solid base with foundational movements, mobility work, and progressive loading patterns.</p>
+      <div class="card-meta">
+        <span>⏱ 45 min</span>
+        <span>📅 3×/week</span>
+        <span>🔥 Low–Medium</span>
+      </div>
+      <ul class="card-exercises">
+        <li>Bodyweight Squats — 3×15</li>
+        <li>Push-Up Progressions — 3×10</li>
+        <li>Dumbbell Rows — 3×12</li>
+        <li>Plank Hold — 3×30s</li>
+        <li>Glute Bridges — 3×15</li>
+        <li>Walking Lunges — 2×10 each</li>
+      </ul>
+      <button class="expand-btn" onclick="toggleCard(this)">View Exercises ↓</button>
+    </div>
+    <!-- Intermediate -->
+    <div class="workout-card reveal reveal-delay-2">
+      <div class="card-level level-intermediate">Intermediate</div>
+      <div class="card-name">Strength<br>Catalyst</div>
+      <p class="card-desc">Compound lifts, hypertrophy blocks, and strategic conditioning to accelerate muscle gain.</p>
+      <div class="card-meta">
+        <span>⏱ 60 min</span>
+        <span>📅 4×/week</span>
+        <span>🔥 Medium–High</span>
+      </div>
+      <ul class="card-exercises">
+        <li>Barbell Back Squat — 4×6</li>
+        <li>Bench Press — 4×8</li>
+        <li>Weighted Pull-Ups — 4×6</li>
+        <li>Romanian Deadlift — 3×10</li>
+        <li>Overhead Press — 3×8</li>
+        <li>Cable Rows — 3×12</li>
+        <li>Core Finisher — 10 min</li>
+      </ul>
+      <button class="expand-btn" onclick="toggleCard(this)">View Exercises ↓</button>
+    </div>
+    <!-- Advanced -->
+    <div class="workout-card reveal reveal-delay-3">
+      <div class="card-level level-advanced">Advanced</div>
+      <div class="card-name">Elite<br>Performance</div>
+      <p class="card-desc">Periodized programming with high-intensity methods, powerlifting, and athletic conditioning.</p>
+      <div class="card-meta">
+        <span>⏱ 90 min</span>
+        <span>📅 5×/week</span>
+        <span>🔥 Maximum</span>
+      </div>
+      <ul class="card-exercises">
+        <li>Deadlift (Heavy) — 5×3</li>
+        <li>Front Squat — 4×5</li>
+        <li>Weighted Dips — 4×8</li>
+        <li>Barbell Row — 4×6</li>
+        <li>Push Press — 3×5</li>
+        <li>Trap Bar Carries — 3×30m</li>
+        <li>Sprint Intervals — 10 rounds</li>
+        <li>Mobility + Recovery — 20 min</li>
+      </ul>
+      <button class="expand-btn" onclick="toggleCard(this)">View Exercises ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- DIET -->
+<section id="diet">
+  <div class="reveal"><div class="section-label">Fuel & Nutrition</div></div>
+  <div class="reveal reveal-delay-1"><div class="section-title">Diet Tips</div></div>
+  <div class="reveal reveal-delay-2"><p class="section-sub">Performance starts on your plate. These principles aren't trends — they're fundamentals.</p></div>
+
+  <div class="diet-grid">
+    <div class="diet-card reveal reveal-delay-1">
+      <span class="diet-icon">🥩</span>
+      <h3>Prioritize Protein</h3>
+      <p>Aim for 1.6–2.2g of protein per kg of bodyweight daily. Chicken, eggs, fish, legumes, and Greek yogurt are your best allies for muscle repair and growth.</p>
+      <span class="tip-tag">Essential</span>
+    </div>
+    <div class="diet-card reveal reveal-delay-2">
+      <span class="diet-icon">💧</span>
+      <h3>Hydrate Aggressively</h3>
+      <p>Drink at minimum 35ml per kg of bodyweight. Dehydration of just 2% impairs performance significantly. Add electrolytes post-training for optimal recovery.</p>
+      <span class="tip-tag">Recovery</span>
+    </div>
+    <div class="diet-card reveal reveal-delay-3">
+      <span class="diet-icon">⚡</span>
+      <h3>Time Your Carbs</h3>
+      <p>Fuel training with complex carbohydrates 2–3 hours before exercise. Post-workout, fast-digesting carbs paired with protein accelerate glycogen replenishment.</p>
+      <span class="tip-tag">Performance</span>
+    </div>
+    <div class="diet-card reveal reveal-delay-4">
+      <span class="diet-icon">🥑</span>
+      <h3>Healthy Fats Matter</h3>
+      <p>Don't fear fat. Avocados, olive oil, salmon, and nuts support hormone production including testosterone — critical for strength adaptation and body composition.</p>
+      <span class="tip-tag">Hormones</span>
+    </div>
+    <div class="diet-card reveal reveal-delay-5">
+      <span class="diet-icon">🌙</span>
+      <h3>Night Nutrition</h3>
+      <p>Casein protein or cottage cheese before bed provides a slow-release amino acid drip throughout sleep — when most muscle protein synthesis occurs.</p>
+      <span class="tip-tag">Sleep & Growth</span>
+    </div>
+    <div class="diet-card reveal reveal-delay-1">
+      <span class="diet-icon">🧘</span>
+      <h3>Eat Mindfully</h3>
+      <p>Track macros for 2–4 weeks to build nutritional awareness. You don't need to count forever — just long enough to develop an intuitive sense of portions.</p>
+      <span class="tip-tag">Mindset</span>
+    </div>
+  </div>
+</section>
+
+<!-- BMI -->
+<section id="bmi">
+  <div class="reveal"><div class="section-label">Health Metrics</div></div>
+  <div class="reveal reveal-delay-1"><div class="section-title">BMI Calculator</div></div>
+  <div class="reveal reveal-delay-2"><p class="section-sub">Body Mass Index is a useful starting metric — calculate yours instantly below.</p></div>
+
+  <div class="bmi-wrapper">
+    <div class="bmi-form-box reveal reveal-delay-2">
+      <div class="form-row">
+        <div class="input-group">
+          <label>Height</label>
+          <input type="number" id="bmiHeight" placeholder="e.g. 175" min="50" max="250" />
+        </div>
+        <div class="input-group">
+          <label>Height Unit</label>
+          <select id="heightUnit">
+            <option value="cm">cm</option>
+            <option value="ft">feet</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="input-group">
+          <label>Weight</label>
+          <input type="number" id="bmiWeight" placeholder="e.g. 70" min="1" max="500" />
+        </div>
+        <div class="input-group">
+          <label>Weight Unit</label>
+          <select id="weightUnit">
+            <option value="kg">kg</option>
+            <option value="lbs">lbs</option>
+          </select>
+        </div>
+      </div>
+      <button class="bmi-calc-btn" onclick="calculateBMI()">Calculate BMI →</button>
+    </div>
+
+    <div class="bmi-result-box reveal reveal-delay-3" id="bmiResult">
+      <div class="bmi-placeholder" id="bmiPlaceholder">
+        <span class="big-icon">⚖️</span>
+        Enter your height and weight,<br>then hit Calculate.
+      </div>
+      <div id="bmiOutput" style="display:none; width:100%; text-align:center;">
+        <div class="bmi-number" id="bmiVal">—</div>
+        <div class="bmi-category" id="bmiCat">—</div>
+        <div class="bmi-bar-wrap">
+          <div class="bmi-bar-fill" id="bmiBar"></div>
+        </div>
+        <p class="bmi-info-text" id="bmiInfo"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal"><div class="section-label">Get In Touch</div></div>
+  <div class="reveal reveal-delay-1"><div class="section-title">Contact Us</div></div>
+
+  <div class="contact-wrapper">
+    <div class="contact-info reveal reveal-delay-2">
+      <h3>Ready to start?</h3>
+      <p>Whether you have questions about a program, need personalized advice, or want to train with our coaches — we're here.</p>
+
+      <div class="contact-detail">
+        <div class="detail-icon">📍</div>
+        <div class="detail-text">
+          <strong>Location</strong>
+          12 Performance Drive, Fitness District
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="detail-icon">📞</div>
+        <div class="detail-text">
+          <strong>Phone</strong>
+          +1 (800) APE-XFIT
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="detail-icon">✉️</div>
+        <div class="detail-text">
+          <strong>Email</strong>
+          hello@apexfitness.io
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="detail-icon">🕐</div>
+        <div class="detail-text">
+          <strong>Hours</strong>
+          Mon–Sat: 6AM – 10PM
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-3">
+      <div id="contactFormWrap">
+        <div class="form-name-email">
+          <div class="input-group">
+            <label>Name</label>
+            <input type="text" id="cName" placeholder="Your name" />
+          </div>
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="cEmail" placeholder="you@email.com" />
+          </div>
+        </div>
+        <div class="input-group" style="margin-top:1rem;">
+          <label>Message</label>
+          <textarea id="cMessage" placeholder="Tell us what you're looking for..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">Send Message →</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        ✓ Message Sent!
+        <p>We'll be in touch within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="logo">APE<span>X</span></a>
+      <p>Performance training for athletes who demand more. Science-backed, results-driven, no excuses.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#workouts">Workout Plans</a></li>
+        <li><a href="#diet">Diet Tips</a></li>
+        <li><a href="#bmi">BMI Calculator</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#workouts">Foundation Protocol</a></li>
+        <li><a href="#workouts">Strength Catalyst</a></li>
+        <li><a href="#workouts">Elite Performance</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 <span>APEX Fitness</span>. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#" class="social-link" aria-label="Instagram">📸</a>
+      <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+      <a href="#" class="social-link" aria-label="YouTube">▶</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── NAV SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ── HAMBURGER
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.mob-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// ── SCROLL REVEAL
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// ── WORKOUT CARDS
+function toggleCard(btn) {
+  const card = btn.closest('.workout-card');
+  card.classList.toggle('expanded');
+  btn.textContent = card.classList.contains('expanded') ? 'Hide Exercises ↑' : 'View Exercises ↓';
+}
+
+// ── BMI CALCULATOR
+function calculateBMI() {
+  const heightVal = parseFloat(document.getElementById('bmiHeight').value);
+  const weightVal = parseFloat(document.getElementById('bmiWeight').value);
+  const heightUnit = document.getElementById('heightUnit').value;
+  const weightUnit = document.getElementById('weightUnit').value;
+
+  if (!heightVal || !weightVal || heightVal <= 0 || weightVal <= 0) {
+    alert('Please enter valid height and weight values.');
+    return;
+  }
+
+  let heightM = heightUnit === 'cm' ? heightVal / 100 : heightVal * 0.3048;
+  let weightKg = weightUnit === 'kg' ? weightVal : weightVal * 0.453592;
+  const bmi = weightKg / (heightM * heightM);
+  const bmiRounded = Math.round(bmi * 10) / 10;
+
+  let category, color, bgColor, info, barWidth;
+  if (bmi < 18.5) {
+    category = 'Underweight'; color = '#74b9ff'; bgColor = 'rgba(116,185,255,0.12)';
+    info = 'You may benefit from increasing caloric intake with nutrient-dense foods. Consider consulting a dietitian.';
+    barWidth = Math.min((bmi / 18.5) * 25, 25);
+  } else if (bmi < 25) {
+    category = 'Healthy Weight'; color = '#c8f53d'; bgColor = 'rgba(200,245,61,0.12)';
+    info = 'You are within a healthy BMI range. Keep up your training and nutrition habits!';
+    barWidth = 25 + ((bmi - 18.5) / 6.5) * 25;
+  } else if (bmi < 30) {
+    category = 'Overweight'; color = '#ffa500'; bgColor = 'rgba(255,165,0,0.12)';
+    info = 'Consider adjusting caloric intake and increasing physical activity. Small consistent changes yield big results.';
+    barWidth = 50 + ((bmi - 25) / 5) * 25;
+  } else {
+    category = 'Obese'; color = '#ff4d4d'; bgColor = 'rgba(255,77,77,0.12)';
+    info = 'Consulting a healthcare provider is recommended. A structured program combining diet and exercise can make a significant difference.';
+    barWidth = Math.min(75 + ((bmi - 30) / 10) * 25, 100);
+  }
+
+  document.getElementById('bmiPlaceholder').style.display = 'none';
+  const output = document.getElementById('bmiOutput');
+  output.style.display = 'block';
+
+  const bmiValEl = document.getElementById('bmiVal');
+  bmiValEl.textContent = bmiRounded;
+  bmiValEl.style.color = color;
+
+  const catEl = document.getElementById('bmiCat');
+  catEl.textContent = category;
+  catEl.style.color = color;
+  catEl.style.background = bgColor;
+
+  const barEl = document.getElementById('bmiBar');
+  barEl.style.background = color;
+  setTimeout(() => { barEl.style.width = barWidth + '%'; }, 50);
+
+  document.getElementById('bmiInfo').textContent = info;
+}
+
+// Allow Enter key in BMI inputs
+document.querySelectorAll('#bmiHeight, #bmiWeight').forEach(el => {
+  el.addEventListener('keydown', e => { if (e.key === 'Enter') calculateBMI(); });
+});
+
+// ── CONTACT FORM
+function submitForm() {
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const message = document.getElementById('cMessage').value.trim();
+  if (!name || !email || !message) {
+    alert('Please fill in all fields before submitting.'); return;
+  }
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    alert('Please enter a valid email address.'); return;
+  }
+  document.getElementById('contactFormWrap').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+</script>
+</body>
+</html>
